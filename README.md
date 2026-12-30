@@ -5,7 +5,7 @@
 | 部分 | 作用 | 仓库 |
 | --- | --- | --- |
 | Rivermooter-Ford | 消息中转平台：接各平台，存全量消息，按路由推给 bot，投递回复 | 未开始 |
-| Rivermooter-Warden | Go agent 底座：一个 bot 一个实例，信箱、代理循环、工具、SQLite 持久化 | 未开始 |
+| Rivermooter-Warden | Go agent 底座：一个 bot 一个实例，信箱、代理循环、工具、SQLite 持久化 | [Rivermooter/Warden](https://github.com/Rivermooter/Warden)（第 1、2 步已完成） |
 | Rivermooter-Rune | 消息协议：扁平消息、WebSocket 帧、动作 | [Rivermooter/Rune](https://github.com/Rivermooter/Rune) |
 | Rivermooter-Hold | 沙箱环境：Instabox 快照或 Docker 镜像 | 未开始 |
 
