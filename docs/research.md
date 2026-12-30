@@ -1,6 +1,6 @@
 # 消息驱动的 Go agent 底座调研
 
-整套系统定名为 Rivermoot：Rivermoot-Ford 是消息中转平台，Rivermoot-Warden 是 agent 底座（每个 bot 是一个 Warden 实例），Rivermoot-Rune 是消息协议，Rivermoot-Hold 是沙箱环境。下文简称 Ford、Warden、Rune、Hold，协议细节见 [Rivermoot-Rune 草案 v0.1](https://github.com/Rivermooter/Rune/blob/main/spec/v0.1.md)。
+整套系统定名为 Rivermooter：Rivermooter-Ford 是消息中转平台，Rivermooter-Warden 是 agent 底座（每个 bot 是一个 Warden 实例），Rivermooter-Rune 是消息协议，Rivermooter-Hold 是沙箱环境。下文简称 Ford、Warden、Rune、Hold，协议细节见 [Rivermooter-Rune 草案 v0.1](https://github.com/Rivermooter/Rune/blob/main/spec/v0.1.md)。
 
 2026-12-30
 
@@ -136,15 +136,15 @@ flowchart LR
     FS[飞书 / 钉钉]
     WEB[邮件 · 网页]
   end
-  FORD["Rivermoot-Ford<br/>消息中转平台<br/>适配器把消息转成 Rune 扁平消息<br/>存全量，按路由裁剪后推送<br/>投递账本：送达后确认"]
-  subgraph W["Rivermoot-Warden（Go 单二进制，一个 bot 一件事）"]
+  FORD["Rivermooter-Ford<br/>消息中转平台<br/>适配器把消息转成 Rune 扁平消息<br/>存全量，按路由裁剪后推送<br/>投递账本：送达后确认"]
+  subgraph W["Rivermooter-Warden（Go 单二进制，一个 bot 一件事）"]
     IN[信箱 · 每对话串行]
     LOOP[代理循环 · 模型与工具往返]
     TOOLS[工具层 · MCP · skill · 记忆]
     LOG[SQLite 持久化日志<br/>转录 · 检查点 · 定时器 · 发件箱]
   end
   OTHER["其它 bot<br/>开会 bot：只订阅会议群<br/>题目 bot：只订阅题目频道<br/>同一底座，换配置和 skill"]
-  HOLD["Rivermoot-Hold 沙箱快照（Instabox 或 Docker）<br/>Go · Rust · Python · Node · 中文字体<br/>matplotlib · ffmpeg · Manim · 无头 Chromium"]
+  HOLD["Rivermooter-Hold 沙箱快照（Instabox 或 Docker）<br/>Go · Rust · Python · Node · 中文字体<br/>matplotlib · ffmpeg · Manim · 无头 Chromium"]
   GW[凭证网关 · 注入密钥、限流]
   QQ & TG & WA & FS & WEB --> FORD
   FORD -- Rune 消息 --> IN
