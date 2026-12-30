@@ -4,10 +4,10 @@
 
 | 部分 | 作用 | 仓库 |
 | --- | --- | --- |
-| Rivermooter-Ford | 消息中转平台：接各平台，存全量消息，按路由推给 bot，投递回复 | 未开始 |
-| Rivermooter-Warden | Go agent 底座：一个 bot 一个实例，信箱、代理循环、工具、SQLite 持久化 | [Rivermooter/Warden](https://github.com/Rivermooter/Warden)（第 1、2 步已完成） |
+| Rivermooter-Ford | 消息中转平台：接各平台，存全量消息，按路由推给 bot，投递回复 | [Rivermooter/Ford](https://github.com/Rivermooter/Ford)（第一版：OneBot 接 QQ） |
+| Rivermooter-Warden | Go agent 底座：一个 bot 一个实例，信箱、代理循环、工具、SQLite 持久化 | [Rivermooter/Warden](https://github.com/Rivermooter/Warden)（接 Claude、OpenAI、Gemini、DeepSeek 等模型，MCP、技能、记忆，Docker 和 Instabox 沙箱） |
 | Rivermooter-Rune | 消息协议：扁平消息、WebSocket 帧、动作 | [Rivermooter/Rune](https://github.com/Rivermooter/Rune) |
-| Rivermooter-Hold | 沙箱环境：Instabox 快照或 Docker 镜像 | 未开始 |
+| Rivermooter-Hold | 沙箱环境：Instabox 快照或 Docker 镜像 | [Rivermooter/Hold](https://github.com/Rivermooter/Hold) |
 
 ## 架构
 
@@ -34,11 +34,13 @@ flowchart LR
 
 ## 开发顺序
 
+五步都已写完第一版。
+
 1. 定好 Rune，先写一个假 Ford 从本地 WebSocket 喂消息，不接真平台。
 2. 写 Warden 的最小闭环：信箱 goroutine、代理循环、Provider 接口（先接一家模型）、SQLite 日志和崩溃重放。
 3. 接 MCP Go SDK 和 SKILL.md 加载；记忆做成可选的 MCP 服务或 skill。
 4. 写装机脚本，在 Instabox 上跑一遍存成快照，同一脚本再出一份 Dockerfile。
-5. Ford 第一版用 onebots 或现成的 OneBot/Satori 实现接 QQ，再转成 Rune 消息。
+5. Ford 第一版用现成的 OneBot 实现（NapCat、Lagrange）接 QQ，再转成 Rune 消息。
 
 调研报告第 1 步里提到的 CloudEvents 信封，后来在 Rune v0.1 里改成了扁平消息，以 Rune 草案为准。
 
