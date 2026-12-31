@@ -38,6 +38,8 @@ flowchart LR
 
 ## 文档
 
+- [交接文档](HANDOFF.md)：接手这个项目先看这一份：架构、已定的事和原因、各仓库状态、怎么跑、待办
+- [本地链路脚本](scripts/run-chain.sh)：不登录 QQ、不调模型，把 QQ → Ford-QQ → Ford → Warden → QQ 跑一遍
 - [调研报告：消息驱动的 Go agent 底座](docs/research.md)
 
 ## 开发顺序
