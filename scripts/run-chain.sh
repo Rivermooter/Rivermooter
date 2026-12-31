@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# 本地把整条链路跑一遍，不登录 QQ、不调模型：
+# 在 Linux 上把整条链路跑一遍，不登录 QQ、不调模型：
 #   fakeqq（假 QQ）→ ford-qq-napcat → ford → warden（echo）→ ford → ford-qq-napcat → fakeqq
 #
 # 用法：把 Ford、Ford-QQ-NapCat、Warden 克隆到同一个目录下（目录名 Ford、Ford-QQ-NapCat、Warden，大小写不限），然后
 #   bash scripts/run-chain.sh <放这些仓库的目录>
 # 需要 Go 1.26 以上。脚本只停它自己起的进程。
 set -euo pipefail
+export CGO_ENABLED=0
 
 SRC=${1:?用法：bash scripts/run-chain.sh <放 Ford、Ford-QQ-NapCat、Warden 的目录>}
 find_repo() { find -L "$SRC" -mindepth 1 -maxdepth 1 -type d -iname "$1" | head -1; }
@@ -75,9 +76,9 @@ sleep 1
 ./bin/warden -config bot.yaml > warden.log 2>&1 & PIDS+=($!)
 sleep 2
 
-# fakeqq 读到 EOF 后仍会等回复，用普通文件避开 Git Bash 和 Windows 程序之间的命名管道问题。
-echo "@ 你好，这是一条测试消息" > qqin   # 行首的 @ 表示 @ 了机器人
-./bin/fakeqq -url ws://127.0.0.1:8766/onebot/main -self 20000 -group 100 < qqin > fakeqq.log 2>&1 & PIDS+=($!)
+# fakeqq 读到 EOF 后仍会等待机器人回复。
+./bin/fakeqq -url ws://127.0.0.1:8766/onebot/main -self 20000 -group 100 \
+  <<< '@ 你好，这是一条测试消息' > fakeqq.log 2>&1 & PIDS+=($!)
 sleep 4
 
 echo "--- fakeqq（假 QQ 群里看到的）"; cat fakeqq.log

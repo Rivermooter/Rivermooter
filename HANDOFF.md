@@ -32,6 +32,7 @@ Discord ──────▶ Ford-Discord ─┘                     │       
 按讨论的先后排。改之前先想想当时为什么这么定。
 
 1. **用 Go 写，代理循环自己写。** 要长期跑、多个 bot 并发、进程小。MCP 用官方 Go SDK，技能兼容 SKILL.md 格式。
+   **只支持 Linux。** 发布时设 `CGO_ENABLED=0`，支持交叉编译。测试、联调和部署在 Linux 服务器上进行，不用 WSL。
 2. **bot 在沙箱外，经内嵌工具 + Sandbox 接口碰沙箱，不走 MCP。** Warden 自带 `run_code`（bash、python、node）、`read_file`、`write_file`，经 `sandbox.Sandbox`（Exec、ReadFile、WriteFile）落到本机目录、Docker 或 Instabox。原因：密钥和对话记录留在沙箱外；沙箱坏了、换了不影响 bot；工具一直在，不依赖另起的 MCP 服务；沙箱可以随便换实现。MCP 只用来接搜索、记忆这类第三方工具。用户 12-30 定的。
 3. **消息扁平。** 一条消息就是一行记录，字段都在第一层；引用只写对方 id。Ford 存完整一行（连平台原始数据 raw），推给 bot 时去掉 raw 和用不到的字段。调研报告里提过的 CloudEvents 信封后来没用，以 Rune 规范为准。用户 12-30 要求的。
 4. **顺序和补推靠 seq。** 每个 bot 收到的是一条编号递增的流，断线后带 last_seq 重连，Ford 从下一条补推。bot 发动作带 echo，Ford 按 echo 去重；Warden 的回复先和对话记录一起写进库（发件箱），Ford 确认了才算发出。
@@ -62,12 +63,13 @@ Discord ──────▶ Ford-Discord ─┘                     │       
 
 ## 四、本地怎么跑
 
-需要 Go 1.26 以上。每个 Go 仓库里：
+在 Linux 上用 Go 1.26 以上版本，在各 Go 仓库中运行：
 
 ```sh
 gofmt -l .        # 应该没有输出
-go vet ./...
-go test -race ./...
+CGO_ENABLED=0 go vet ./...
+CGO_ENABLED=0 go test ./...
+CGO_ENABLED=1 go test -race ./...  # 竞态检测器需要 C 编译器，发布构建不需要
 ```
 
 官方机器人：在 Ford-QQ 下运行 `go test ./...`，用模拟 QQ 网关和 Ford 验证收发。旧 OneBot 链路（不登录 QQ、不调模型）：把 Ford、Ford-QQ-NapCat、Warden 克隆到同一个目录，然后在本仓库里运行

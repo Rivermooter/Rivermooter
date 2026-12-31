@@ -37,7 +37,7 @@ flowchart LR
 - 接入端和 Ford 分开：每个接入端各自一个仓库，用 WebSocket 连 Ford 的 /v1/adapter，只管收和发；存储、路由、补推都在 Ford。写接入端用 Rune 仓库的 adapter 包。
 - 聊天地址：platform、account、chat_type（private、group、channel、thread）、chat_id，加一个可选的 chat_parent 表示上一层空间（Discord 服务器、QQ 频道等），id 一律当字符串，不去解析。
 - bot 在沙箱外：Warden 自带 run_code、read_file、write_file 等内嵌工具，经 Sandbox 接口（Exec、ReadFile、WriteFile）调沙箱；MCP 只接搜索、记忆等第三方工具。
-- 用 Go 写，代理循环自己写，MCP 用官方 Go SDK，skill 兼容 SKILL.md。
+- 只面向 Linux，构建时设 `CGO_ENABLED=0`，支持交叉编译。用 Go 写代理循环，MCP 用官方 Go SDK，skill 兼容 SKILL.md。
 
 ## 文档
 
