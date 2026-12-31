@@ -75,11 +75,9 @@ sleep 1
 ./bin/warden -config bot.yaml > warden.log 2>&1 & PIDS+=($!)
 sleep 2
 
-mkfifo qqin
-sleep 600 > qqin & PIDS+=($!)
-./bin/fakeqq -url ws://127.0.0.1:8766/onebot/main -self 20000 -group 100 < qqin > fakeqq.log 2>&1 & PIDS+=($!)
-sleep 1
+# fakeqq 读到 EOF 后仍会等回复，用普通文件避开 Git Bash 和 Windows 程序之间的命名管道问题。
 echo "@ 你好，这是一条测试消息" > qqin   # 行首的 @ 表示 @ 了机器人
+./bin/fakeqq -url ws://127.0.0.1:8766/onebot/main -self 20000 -group 100 < qqin > fakeqq.log 2>&1 & PIDS+=($!)
 sleep 4
 
 echo "--- fakeqq（假 QQ 群里看到的）"; cat fakeqq.log
