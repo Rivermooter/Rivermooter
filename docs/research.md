@@ -1,6 +1,6 @@
 # 消息驱动的 Go agent 底座调研
 
-整套系统定名为 Rivermooter：Rivermooter-Ford 是消息中转平台，Rivermooter-Warden 是 agent 底座（每个 bot 是一个 Warden 实例），Rivermooter-Rune 是消息协议，Rivermooter-Hold 是沙箱环境。下文简称 Ford、Warden、Rune、Hold，协议细节见 [Rivermooter-Rune 草案 v0.1](https://github.com/Rivermooter/Rune/blob/main/spec/v0.1.md)。
+整套系统定名为 Rivermooter：Rivermooter-Ford 是消息中转平台，Rivermooter-Warden 是 agent 底座（每个 bot 是一个 Warden 实例），Rivermooter-Rune 是消息协议，Rivermooter-Hold 是沙箱环境。下文简称 Ford、Warden、Rune、Hold，协议细节见 [Rivermooter-Rune 草案](https://github.com/Rivermooter/Rune/blob/main/spec/v0.2.md)。
 
 2026-12-30
 
